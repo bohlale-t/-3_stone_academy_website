@@ -1,0 +1,408 @@
+import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+
+/* ──────────────────────────────────────
+   Reusable Icon Components
+   ────────────────────────────────────── */
+
+function BrainIcon({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2a5 5 0 0 1 4.546 2.914A4 4 0 0 1 18 11a4.002 4.002 0 0 1-1.382 3.028A3.5 3.5 0 0 1 13 18.5V22h-2v-3.5a3.5 3.5 0 0 1-3.618-4.472A4.002 4.002 0 0 1 6 11a4 4 0 0 1 1.454-6.086A5 5 0 0 1 12 2z" />
+      <path d="M12 2v6" />
+      <path d="M9 8h6" />
+    </svg>
+  );
+}
+
+function QuizIcon({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  );
+}
+
+function EyeIcon({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+function TargetIcon({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="12" r="6" />
+      <circle cx="12" cy="12" r="2" />
+    </svg>
+  );
+}
+
+function BookIcon({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+    </svg>
+  );
+}
+
+function ShieldIcon({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  );
+}
+
+function ArrowRightIcon({ className }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+    </svg>
+  );
+}
+
+/* ──────────────────────────────────────
+   Scroll Reveal Hook
+   ────────────────────────────────────── */
+
+function useScrollReveal() {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+    );
+
+    const elements = ref.current?.querySelectorAll('.reveal');
+    elements?.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
+  return ref;
+}
+
+/* ──────────────────────────────────────
+   Home Page Component
+   ────────────────────────────────────── */
+
+export default function Home() {
+  const pageRef = useScrollReveal();
+
+  return (
+    <main ref={pageRef}>
+      {/* ─── HERO SECTION ─── */}
+      <section
+        id="hero-section"
+        className="relative min-h-screen flex items-center justify-center overflow-hidden bg-charcoal-950"
+      >
+        {/* Animated Background Elements */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {/* Gradient orbs */}
+          <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-yellow-400/5 blur-3xl animate-float" />
+          <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-yellow-400/3 blur-3xl animate-float" style={{ animationDelay: '3s' }} />
+          
+          {/* Grid pattern overlay */}
+          <div
+            className="absolute inset-0 opacity-[0.03]"
+            style={{
+              backgroundImage: `linear-gradient(rgba(250, 204, 21, 0.3) 1px, transparent 1px),
+                                linear-gradient(90deg, rgba(250, 204, 21, 0.3) 1px, transparent 1px)`,
+              backgroundSize: '60px 60px',
+            }}
+          />
+
+          {/* Diagonal accent line */}
+          <div className="absolute top-0 right-0 w-1 h-full bg-gradient-to-b from-transparent via-yellow-400/20 to-transparent transform rotate-12 translate-x-40" />
+        </div>
+
+        {/* Hero Content */}
+        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 text-center">
+          {/* Badge */}
+          <div className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-yellow-400/30 bg-yellow-400/10 px-4 py-1.5 mb-8">
+            <span className="h-2 w-2 rounded-full bg-yellow-400 animate-pulse-glow" />
+            <span className="text-xs font-semibold text-yellow-400 tracking-widest uppercase">
+              Transparent Tutoring as a Service
+            </span>
+          </div>
+
+          {/* Main Headline */}
+          <h1
+            className="animate-fade-in-up text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-white leading-[0.95]"
+            style={{ animationDelay: '0.15s' }}
+          >
+            Transparent,{' '}
+            <br className="hidden sm:block" />
+            <span className="gradient-text">Science-Backed</span>{' '}
+            <br />
+            Learning
+          </h1>
+
+          {/* Sub-headline / Slogan */}
+          <p
+            className="animate-fade-in-up mt-6 text-lg sm:text-xl lg:text-2xl text-charcoal-300 max-w-2xl mx-auto font-light"
+            style={{ animationDelay: '0.3s' }}
+          >
+            We use active recall and rigorous testing techniques proven by cognitive science — so your child doesn't just study.{' '}
+            <span className="text-yellow-400 font-semibold">They master.</span>
+          </p>
+
+          {/* Slogan */}
+          <p
+            className="animate-fade-in-up mt-3 text-sm text-charcoal-400 tracking-[0.3em] uppercase font-medium"
+            style={{ animationDelay: '0.4s' }}
+          >
+            Progress You Can See
+          </p>
+
+          {/* CTA Buttons */}
+          <div
+            className="animate-fade-in-up mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+            style={{ animationDelay: '0.5s' }}
+          >
+            <Link
+              to="/pricing"
+              id="hero-cta-get-started"
+              className="group inline-flex items-center gap-2 rounded-full bg-yellow-400 px-8 py-4 text-base font-bold text-charcoal-950 transition-all duration-300 hover:bg-yellow-300 hover:scale-105 hover:gap-3 yellow-glow"
+            >
+              Get Started Today
+              <ArrowRightIcon className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+            <a
+              href="#method-section"
+              id="hero-cta-learn-more"
+              className="inline-flex items-center gap-2 rounded-full border border-charcoal-700 px-8 py-4 text-base font-medium text-offwhite-200 transition-all duration-300 hover:border-yellow-400/50 hover:text-white"
+            >
+              See How It Works
+            </a>
+          </div>
+
+          {/* Stats Row */}
+          <div
+            className="animate-fade-in-up mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto"
+            style={{ animationDelay: '0.65s' }}
+          >
+            {[
+              { value: '94%', label: 'Student Improvement' },
+              { value: '500+', label: 'Students Taught' },
+              { value: '4.9★', label: 'Parent Rating' },
+            ].map((stat) => (
+              <div key={stat.label} className="text-center">
+                <p className="text-2xl sm:text-3xl font-black text-yellow-400">{stat.value}</p>
+                <p className="mt-1 text-xs text-charcoal-400 leading-tight">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-fade-in" style={{ animationDelay: '1.2s' }}>
+          <div className="flex flex-col items-center gap-2 text-charcoal-600">
+            <span className="text-[10px] tracking-[0.3em] uppercase">Scroll</span>
+            <div className="w-5 h-8 rounded-full border border-charcoal-700 flex items-start justify-center p-1">
+              <div className="w-1 h-2 rounded-full bg-yellow-400 animate-bounce" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── METHOD SECTION ─── */}
+      <section
+        id="method-section"
+        className="relative py-24 lg:py-32 bg-offwhite-50"
+      >
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          {/* Section Header */}
+          <div className="reveal text-center max-w-3xl mx-auto mb-16 lg:mb-20">
+            <span className="inline-block text-xs font-semibold text-yellow-500 tracking-[0.25em] uppercase mb-4">
+              Our Approach
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-charcoal-950 tracking-tight leading-tight">
+              The{' '}
+              <span className="relative inline-block">
+                Transparent Tutoring
+                <span className="absolute -bottom-1 left-0 right-0 h-1 bg-yellow-400/60 rounded-full" />
+              </span>{' '}
+              Method
+            </h2>
+            <p className="mt-6 text-lg text-charcoal-600 leading-relaxed">
+              Most tutors just re-explain lessons. We use proven cognitive science techniques to build real, lasting understanding — and we give parents full visibility into every step.
+            </p>
+          </div>
+
+          {/* Feature Cards */}
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+            {/* Card 1: Active Recall */}
+            <div className="reveal group relative rounded-2xl bg-white p-8 lg:p-10 border border-offwhite-200 transition-all duration-500 hover:border-yellow-400/40 hover:shadow-xl hover:shadow-yellow-400/5 hover:-translate-y-1">
+              {/* Icon Container */}
+              <div className="mb-6 inline-flex items-center justify-center w-14 h-14 rounded-xl bg-charcoal-950 text-yellow-400 transition-all duration-300 group-hover:scale-110 group-hover:bg-yellow-400 group-hover:text-charcoal-950">
+                <BrainIcon className="w-7 h-7" />
+              </div>
+              <h3 className="text-xl font-bold text-charcoal-950 mb-3">Active Recall</h3>
+              <p className="text-charcoal-600 leading-relaxed">
+                Instead of passive re-reading, we challenge students to retrieve information from memory — the single most effective study technique backed by decades of research.
+              </p>
+              {/* Accent line */}
+              <div className="mt-6 h-0.5 w-12 bg-yellow-400 rounded-full transition-all duration-300 group-hover:w-full" />
+            </div>
+
+            {/* Card 2: Recall Quizzes */}
+            <div className="reveal group relative rounded-2xl bg-white p-8 lg:p-10 border border-offwhite-200 transition-all duration-500 hover:border-yellow-400/40 hover:shadow-xl hover:shadow-yellow-400/5 hover:-translate-y-1" style={{ transitionDelay: '0.1s' }}>
+              <div className="mb-6 inline-flex items-center justify-center w-14 h-14 rounded-xl bg-charcoal-950 text-yellow-400 transition-all duration-300 group-hover:scale-110 group-hover:bg-yellow-400 group-hover:text-charcoal-950">
+                <QuizIcon className="w-7 h-7" />
+              </div>
+              <h3 className="text-xl font-bold text-charcoal-950 mb-3">Recall Quizzes</h3>
+              <p className="text-charcoal-600 leading-relaxed">
+                Frequent, low-stakes quizzes designed not to grade, but to learn. Testing locks knowledge into long-term memory and reveals gaps before they become problems.
+              </p>
+              <div className="mt-6 h-0.5 w-12 bg-yellow-400 rounded-full transition-all duration-300 group-hover:w-full" />
+            </div>
+
+            {/* Card 3: Parent Dashboard */}
+            <div className="reveal group relative rounded-2xl bg-white p-8 lg:p-10 border border-offwhite-200 transition-all duration-500 hover:border-yellow-400/40 hover:shadow-xl hover:shadow-yellow-400/5 hover:-translate-y-1" style={{ transitionDelay: '0.2s' }}>
+              <div className="mb-6 inline-flex items-center justify-center w-14 h-14 rounded-xl bg-charcoal-950 text-yellow-400 transition-all duration-300 group-hover:scale-110 group-hover:bg-yellow-400 group-hover:text-charcoal-950">
+                <EyeIcon className="w-7 h-7" />
+              </div>
+              <h3 className="text-xl font-bold text-charcoal-950 mb-3">Real Parent Visibility</h3>
+              <p className="text-charcoal-600 leading-relaxed">
+                No more guessing. You see exactly what your child has mastered and where they need support — through clear progress reports after every session.
+              </p>
+              <div className="mt-6 h-0.5 w-12 bg-yellow-400 rounded-full transition-all duration-300 group-hover:w-full" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── WHO THIS IS FOR ─── */}
+      <section
+        id="audience-section"
+        className="relative py-24 lg:py-32 bg-charcoal-950 overflow-hidden"
+      >
+        {/* Background accent */}
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent" />
+
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          {/* Section Header */}
+          <div className="reveal text-center max-w-3xl mx-auto mb-16 lg:mb-20">
+            <span className="inline-block text-xs font-semibold text-yellow-400 tracking-[0.25em] uppercase mb-4">
+              Built For You
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+              Who This Is For
+            </h2>
+            <p className="mt-6 text-lg text-charcoal-400 leading-relaxed">
+              Whether your child needs to ace high-stakes exams or build stronger foundations, our method adapts to meet them where they are.
+            </p>
+          </div>
+
+          {/* Audience Segments */}
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+            {/* Segment 1 */}
+            <div className="reveal group relative rounded-2xl border border-charcoal-800 bg-charcoal-900/50 p-8 lg:p-10 transition-all duration-500 hover:border-yellow-400/30 hover:bg-charcoal-900">
+              <div className="mb-6 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-yellow-400/10 text-yellow-400">
+                <TargetIcon className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3">High-Stakes Exam Prep</h3>
+              <p className="text-charcoal-400 leading-relaxed">
+                IEB, NSC, AP exams — we structure every session around the recall strategies that produce top results when it matters most.
+              </p>
+              <div className="mt-6 flex items-center gap-2 text-yellow-400 text-sm font-medium opacity-0 transition-all duration-300 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0">
+                <span>Learn more</span>
+                <ArrowRightIcon className="w-4 h-4" />
+              </div>
+            </div>
+
+            {/* Segment 2 */}
+            <div className="reveal group relative rounded-2xl border border-charcoal-800 bg-charcoal-900/50 p-8 lg:p-10 transition-all duration-500 hover:border-yellow-400/30 hover:bg-charcoal-900" style={{ transitionDelay: '0.1s' }}>
+              <div className="mb-6 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-yellow-400/10 text-yellow-400">
+                <BookIcon className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3">Foundational Support</h3>
+              <p className="text-charcoal-400 leading-relaxed">
+                For students who feel "lost" in class, we rebuild understanding from the ground up — filling gaps and building unshakeable confidence.
+              </p>
+              <div className="mt-6 flex items-center gap-2 text-yellow-400 text-sm font-medium opacity-0 transition-all duration-300 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0">
+                <span>Learn more</span>
+                <ArrowRightIcon className="w-4 h-4" />
+              </div>
+            </div>
+
+            {/* Segment 3 */}
+            <div className="reveal group relative rounded-2xl border border-charcoal-800 bg-charcoal-900/50 p-8 lg:p-10 transition-all duration-500 hover:border-yellow-400/30 hover:bg-charcoal-900" style={{ transitionDelay: '0.2s' }}>
+              <div className="mb-6 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-yellow-400/10 text-yellow-400">
+                <ShieldIcon className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3">Proactive Parents</h3>
+              <p className="text-charcoal-400 leading-relaxed">
+                Parents who want real insight — not vague "they're doing fine" feedback. Our transparent reports show exactly what's working and what needs attention.
+              </p>
+              <div className="mt-6 flex items-center gap-2 text-yellow-400 text-sm font-medium opacity-0 transition-all duration-300 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0">
+                <span>Learn more</span>
+                <ArrowRightIcon className="w-4 h-4" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── FINAL CTA BANNER ─── */}
+      <section
+        id="cta-banner-section"
+        className="relative py-24 lg:py-32 bg-offwhite-50 overflow-hidden"
+      >
+        {/* Background decorative elements */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-yellow-400/5 blur-3xl" />
+        </div>
+
+        <div className="reveal relative z-10 mx-auto max-w-4xl px-6 lg:px-8 text-center">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-charcoal-950 tracking-tight leading-tight">
+            Ready to See{' '}
+            <span className="gradient-text">Real Progress?</span>
+          </h2>
+          <p className="mt-6 text-lg text-charcoal-600 max-w-2xl mx-auto leading-relaxed">
+            Book an initial assessment and discover how our transparent, science-backed approach can transform your child's learning journey. No obligation, no pressure — just clarity.
+          </p>
+
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              to="/pricing"
+              id="cta-banner-pricing"
+              className="group inline-flex items-center gap-2 rounded-full bg-charcoal-950 px-8 py-4 text-base font-bold text-yellow-400 transition-all duration-300 hover:bg-charcoal-900 hover:scale-105 hover:gap-3"
+            >
+              View Pricing & Plans
+              <ArrowRightIcon className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+            <Link
+              to="/pricing"
+              id="cta-banner-assessment"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-charcoal-950 px-8 py-4 text-base font-bold text-charcoal-950 transition-all duration-300 hover:bg-charcoal-950 hover:text-yellow-400"
+            >
+              Book an Assessment
+            </Link>
+          </div>
+
+          {/* Trust badge */}
+          <p className="mt-8 text-sm text-charcoal-400">
+            ✦ No hidden fees &nbsp;&nbsp;·&nbsp;&nbsp; ✦ Cancel anytime &nbsp;&nbsp;·&nbsp;&nbsp; ✦ Progress guaranteed
+          </p>
+        </div>
+      </section>
+    </main>
+  );
+}
